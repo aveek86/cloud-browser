@@ -3,386 +3,356 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101827">
-<title>Cloud Browser 2.0</title>
-
+<meta name="theme-color" content="#0e1424">
+<title>Cloud Browser 3.0</title>
 <style>
+:root{--bg:#0e1424;--card:#171f36;--line:#27324f;--txt:#f1f5ff;--mut:#8fa0c4;--acc:#6ea8ff;--acc2:#9b7bff}
+body.light{--bg:#f2f5fc;--card:#fff;--line:#dbe3f2;--txt:#141b2e;--mut:#5b6a89;--acc:#2f6bff;--acc2:#7a52ff}
+body.incog{--bg:#09090d;--card:#15131c;--line:#2c2740;--txt:#f3eefc;--mut:#a597c4;--acc:#c084fc;--acc2:#f472b6}
 *{box-sizing:border-box}
-body{
- margin:0;background:#101827;color:#fff;
- font-family:Arial,sans-serif;font-size:13px;
-}
-body.light{background:#eef2f8;color:#172033}
-header{
- background:linear-gradient(120deg,#155eef,#6938bd);
- padding:12px;display:flex;align-items:center;gap:9px;
-}
-.logo{font-size:27px}
-.brand{font-size:18px;font-weight:bold}
-.tag{font-size:10px;color:#dbeafe;margin-top:3px}
-main{max-width:480px;margin:auto;padding:10px}
-.search{
- display:flex;background:#253449;
- border:1px solid #40536c;border-radius:10px;
- padding:4px;margin:10px 0;
-}
-.light .search{background:#fff;border-color:#b9c5d6}
-input,select{
- background:transparent;color:inherit;
- border:0;outline:none;min-width:0;
- font-size:12px;
-}
-.search input{width:100%;padding:9px}
-button{
- border:0;color:white;background:#33445d;
- border-radius:7px;padding:9px 10px;
- font-size:11px;cursor:pointer;
-}
-.go{background:#2563eb}
-.title{
- color:#9fb0c8;font-size:11px;
- font-weight:bold;margin:17px 0 9px;
-}
-.light .title{color:#56657b}
-.grid{
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:8px;
-}
-.site{
- display:block;text-align:center;
- background:#202e41;color:white;
- border:1px solid #34465d;
- border-radius:10px;padding:11px 3px;
- text-decoration:none;font-size:11px;
-}
-.light .site,.light .panel{
- background:#fff;color:#172033;border-color:#d4dce8;
-}
-.emoji{font-size:22px;margin-bottom:6px}
-.panel{
- background:#202e41;border:1px solid #34465d;
- padding:10px;border-radius:10px;margin-top:9px;
-}
-.actions{display:flex;flex-wrap:wrap;gap:6px}
-.actions button{flex:1}
-.item{
- padding:9px 2px;border-bottom:1px solid #40536c;
- overflow-wrap:anywhere;font-size:11px;
-}
-.item a{color:#70aaff;text-decoration:none}
-.light .item a{color:#155eef}
-.item button{margin:3px}
-footer{
- text-align:center;color:#7e91aa;
- font-size:10px;padding:20px 5px;
-}
-*:focus{
- outline:2px solid #60a5fa!important;
- outline-offset:2px;
-}
-button:active,.site:active{opacity:.65}
-select{background:#33445d;padding:7px;border-radius:6px}
-.light select{background:#e1e9f5;color:#172033}
-#message{font-size:11px;color:#60a5fa;margin-top:8px}
-.field{
- width:100%;background:#33445d;padding:8px;
- border-radius:6px;margin-bottom:6px;
-}
-.light .field{background:#e1e9f5;color:#172033}
-.hint{font-size:10px;color:#9fb0c8;margin:4px 0 0}
-
-/* In-frame viewer */
-#viewer{
- position:fixed;left:0;top:0;right:0;bottom:0;
- display:none;flex-direction:column;
- background:#101827;z-index:5;
-}
-.light #viewer{background:#eef2f8}
+body{margin:0;background:var(--bg);color:var(--txt);font:13px "Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:480px;margin:auto;padding:12px}
+.top{display:flex;align-items:center;gap:10px;margin:4px 0 14px}
+.mark{width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:19px;background:linear-gradient(135deg,var(--acc),var(--acc2))}
+.brand{flex:1;font-size:19px;font-weight:700;letter-spacing:-.3px}
+.brand span{font-weight:300;color:var(--mut)}
+.ib{width:36px;height:36px;padding:0;border-radius:11px;background:var(--card);border:1px solid var(--line);font-size:16px}
+body.incog #incBtn{background:linear-gradient(135deg,var(--acc),var(--acc2));border:0}
+#banner{display:none;background:var(--card);border:1px solid var(--acc);border-radius:12px;padding:9px 11px;margin-bottom:12px;font-size:11px;color:var(--mut)}
+body.incog #banner{display:block}
+#banner b{color:var(--acc)}
+.search{display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 4px 4px 14px}
+.search:focus-within{border-color:var(--acc);box-shadow:0 0 0 3px rgba(110,168,255,.18)}
+input,select{background:transparent;color:inherit;border:0;outline:none;min-width:0;font:inherit;font-size:13px}
+.search input{flex:1;padding:9px 4px}
+button{border:0;color:var(--txt);background:var(--line);border-radius:10px;padding:9px 12px;font:inherit;font-size:11px;cursor:pointer}
+.go{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;border-radius:999px;padding:9px 18px;font-weight:700}
+.sec{display:flex;align-items:center;justify-content:space-between;margin:20px 0 9px}
+.sec h3{margin:0;font-size:12px;color:var(--mut);font-weight:600}
+.sec button{padding:6px 10px;background:transparent;border:1px solid var(--line);color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.tile{display:block;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 4px 10px;color:var(--txt);text-decoration:none;font-size:11px;overflow:hidden}
+.tile i{display:flex;align-items:center;justify-content:center;width:40px;height:40px;margin:0 auto 7px;border-radius:50%;font:700 17px Arial;font-style:normal;color:#fff}
+.tile.add i{background:var(--line);color:var(--mut)}
+.editing .tile{border-style:dashed;border-color:var(--acc)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:10px}
+.panel p{margin:10px 0 6px;color:var(--mut);font-size:11px}
+.panel p:first-child{margin-top:0}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+.row button{flex:1}
+.field{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px;margin-bottom:6px}
+select{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px;width:100%}
+.hint{font-size:10px;color:var(--mut);margin:6px 0 0}
+#msg{font-size:11px;color:var(--acc);margin-top:8px}
+.item{padding:9px 2px;border-bottom:1px solid var(--line);overflow-wrap:anywhere;font-size:11px}
+.item a{color:var(--acc);text-decoration:none}
+.item button{margin:4px 4px 0 0;padding:5px 9px}
+footer{text-align:center;color:var(--mut);font-size:10px;padding:22px 5px}
+*:focus{outline:2px solid var(--acc)!important;outline-offset:2px}
+button:active,.tile:active{opacity:.65}
+#viewer{position:fixed;inset:0;display:none;flex-direction:column;background:var(--bg);z-index:5}
 #viewer.on{display:flex}
-.bar{display:flex;gap:4px;padding:5px;background:#1b2740}
-.light .bar{background:#dbe4f2}
-.bar button{flex:1;padding:8px 2px;font-size:11px}
-#cur{
- font-size:10px;padding:4px 7px;color:#9fb0c8;
- overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
-}
-#notice{
- display:none;padding:9px;font-size:11px;
- background:#3b2f10;color:#fde68a;
-}
+.bar{display:flex;gap:5px;padding:7px;background:var(--card);border-bottom:1px solid var(--line)}
+.bar button{flex:1;padding:9px 2px;font-size:12px}
+#cur{font-size:10px;padding:5px 10px;color:var(--mut);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#notice{display:none;padding:10px;font-size:11px;background:#3b2f10;color:#fde68a}
 #notice.on{display:block}
-#notice button{margin-top:7px;background:#2563eb}
+#notice button{margin-top:7px;background:var(--acc);color:#fff}
 #frame{flex:1;width:100%;border:0;background:#fff}
-
-@media(max-width:260px){
- main{padding:7px}
- header{padding:9px}
- .brand{font-size:16px}
- .site{padding:8px 2px}
-}
+@media(max-width:260px){main{padding:7px}.brand{font-size:16px}.tile{padding:8px 2px}}
 </style>
 </head>
-
 <body>
 
-<!-- HOME SCREEN -->
 <div id="home">
-<header>
- <div class="logo">☁️</div>
- <div>
-  <div class="brand">Cloud Browser</div>
-  <div class="tag">Version 2.0 | Your web, your way.</div>
- </div>
-</header>
-
 <main>
-
-<div class="search">
- <input id="url" placeholder="Search or enter URL..."
- autocomplete="off">
- <button class="go" onclick="navigate()">GO</button>
-</div>
-
-<div class="title">QUICK ACCESS</div>
-
-<div class="grid">
- <a class="site" href="https://www.wikipedia.org/" onclick="return openSite(this.href)">
- <div class="emoji">📚</div>Wikipedia</a>
-
- <a class="site" href="https://www.google.com/" onclick="return openSite(this.href)">
- <div class="emoji">🔍</div>Google</a>
-
- <a class="site" href="https://m.youtube.com/" onclick="return openSite(this.href)">
- <div class="emoji">▶️</div>YouTube</a>
-
- <a class="site" href="https://m.facebook.com/" onclick="return openSite(this.href)">
- <div class="emoji">📘</div>Facebook</a>
-
- <a class="site" href="https://github.com/" onclick="return openSite(this.href)">
- <div class="emoji">💻</div>GitHub</a>
-
- <a class="site" href="https://www.bing.com/" onclick="return openSite(this.href)">
- <div class="emoji">🌐</div>Bing</a>
-</div>
-
-<div class="title">MY BROWSER</div>
-
-<div class="panel">
- <div class="actions">
-  <button onclick="addBookmark()">⭐ Save Bookmark</button>
-  <button onclick="showBookmarks()">📑 Bookmarks</button>
-  <button onclick="showHistory()">🕘 History</button>
+ <div class="top">
+  <div class="mark">☁️</div>
+  <div class="brand">Cloud <span>Browser</span></div>
+  <button class="ib" id="incBtn" onclick="toggleIncog()" title="Incognito">🕶</button>
+  <button class="ib" onclick="toggleTheme()" title="Theme">🌓</button>
  </div>
- <div id="message"></div>
-</div>
 
-<div id="results"></div>
+ <div id="banner"><b>Incognito is on.</b> History is not saved and everything is cleared when you turn it off.</div>
 
-<div class="title">SETTINGS</div>
-
-<div class="panel">
- <p>Search Engine</p>
- <select id="engine" onchange="setEngine(this.value)">
-  <option value="wiki">Wikipedia (works in-frame)</option>
-  <option value="google">Google</option>
-  <option value="bing">Bing</option>
-  <option value="duck">DuckDuckGo</option>
- </select>
-
- <p>Proxy (optional)</p>
- <input id="proxy" class="field"
-  placeholder="https://your-worker.workers.dev/?url="
-  autocomplete="off">
- <div class="actions">
-  <button onclick="saveProxy()">Save proxy</button>
-  <button onclick="clearProxy()">Remove</button>
+ <div class="search">
+  <input id="url" placeholder="Search or enter URL" autocomplete="off">
+  <button class="go" onclick="navigate()">GO</button>
  </div>
- <p class="hint">
-  Without a proxy, sites like Google, YouTube and Facebook
-  cannot open inside the frame. With one, most sites can.
- </p>
 
- <p>Appearance</p>
- <div class="actions">
-  <button onclick="setTheme('dark')">🌙 Dark</button>
-  <button onclick="setTheme('light')">☀️ Light</button>
+ <div class="sec"><h3>Quick access</h3><button id="editBtn" onclick="toggleEdit()">✎ Edit</button></div>
+ <div class="grid" id="grid"></div>
+
+ <div class="panel" id="linkForm" style="display:none">
+  <p id="formTitle">Add link</p>
+  <input id="ln" class="field" placeholder="Name" maxlength="14" autocomplete="off">
+  <input id="lu" class="field" placeholder="Website address" autocomplete="off">
+  <div class="row">
+   <button class="go" style="border-radius:10px" onclick="saveLink()">Save</button>
+   <button onclick="cancelForm()">Cancel</button>
+   <button id="delBtn" onclick="deleteLink()">Delete</button>
+  </div>
  </div>
- <p style="font-size:10px;color:#9fb0c8">
-  Cloud Browser 2.0
- </p>
-</div>
 
+ <div class="sec"><h3>My browser</h3></div>
+ <div class="panel">
+  <div class="row">
+   <button onclick="addBookmark()">⭐ Save bookmark</button>
+   <button onclick="showBookmarks()">📑 Bookmarks</button>
+   <button onclick="showHistory()">🕘 History</button>
+  </div>
+  <div id="msg"></div>
+ </div>
+ <div id="results"></div>
+
+ <div class="sec"><h3>Settings</h3></div>
+ <div class="panel">
+  <p>Search engine</p>
+  <select id="engine" onchange="setEngine(this.value)">
+   <option value="wiki">Wikipedia (works in-frame)</option>
+   <option value="google">Google</option>
+   <option value="bing">Bing</option>
+   <option value="duck">DuckDuckGo</option>
+  </select>
+  <p>Proxy</p>
+  <input id="proxy" class="field" placeholder="https://your-worker.workers.dev/?url=" autocomplete="off">
+  <div class="row">
+   <button onclick="saveProxy()">Save proxy</button>
+   <button onclick="clearProxy()">Turn off</button>
+   <button onclick="resetProxy()">Use default</button>
+  </div>
+  <p class="hint">The built-in proxy is used automatically.</p>
+  <p>Quick access</p>
+  <button onclick="resetLinks()">Reset to defaults</button>
+ </div>
+ <footer>☁️ Cloud Browser 3.0<br>Made for Feature Phones</footer>
 </main>
-
-<footer>
-☁️ Cloud Browser 2.0<br>
-Made for Feature Phones
-</footer>
 </div>
 
-<!-- IN-FRAME VIEWER -->
 <div id="viewer">
  <div class="bar">
-  <button onclick="goBack()">◀ Back</button>
+  <button onclick="goBack()">◀</button>
   <button onclick="reloadPage()">↻</button>
-  <button onclick="goHome()">⌂ Home</button>
+  <button onclick="goHome()">⌂</button>
   <button onclick="bookmarkCurrent()">⭐</button>
-  <button onclick="openExternal()">↗ Tab</button>
+  <button onclick="openExternal()">↗</button>
  </div>
  <div id="cur"></div>
  <div id="notice">
-  This site does not allow viewing inside another page.
-  Set a proxy in Settings, or open it in a new tab.
+  This site does not allow viewing inside another page. Open it in a new tab instead.
   <br><button onclick="openExternal()">Open in new tab</button>
  </div>
  <iframe id="frame" title="Page"></iframe>
 </div>
 
 <script>
-/* ---------- storage helpers ---------- */
-function data(key){
- try{
-  return JSON.parse(localStorage.getItem(key)||"[]");
- }catch(e){return []}
+var DEFAULT_PROXY="https://cloud-proxy.aveekahmed888.workers.dev/?url=";
+var DEFAULT_LINKS=[
+ {n:"Wikipedia",u:"https://www.wikipedia.org/"},
+ {n:"Google",u:"https://www.google.com/"},
+ {n:"YouTube",u:"https://m.youtube.com/"},
+ {n:"Facebook",u:"https://m.facebook.com/"},
+ {n:"GitHub",u:"https://github.com/"},
+ {n:"Bing",u:"https://www.bing.com/"}
+];
+var BLOCKED=["google.com","youtube.com","facebook.com","github.com","bing.com","duckduckgo.com","twitter.com","x.com","instagram.com","linkedin.com","reddit.com","amazon.com"];
+
+var incog=false,editing=false,editIdx=-1;
+var stack=[],pos=-1,current="";
+
+function el(id){return document.getElementById(id)}
+function data(k){try{return JSON.parse(localStorage.getItem(k)||"[]")}catch(e){return []}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function setting(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}}
+function put(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function msg(t){el("msg").textContent=t}
+
+function getProxy(){
+ var p=null;
+ try{p=localStorage.getItem("cb_proxy")}catch(e){}
+ if(p===null||p==="")return DEFAULT_PROXY;
+ if(p==="off")return "";
+ return p;
 }
 
-function save(key,value){
- try{
-  localStorage.setItem(key,JSON.stringify(value));
- }catch(e){}
-}
-
-function setting(key,def){
- try{return localStorage.getItem(key)||def}
- catch(e){return def}
-}
-
-function message(txt){
- document.getElementById("message").textContent=txt;
-}
-
-/* ---------- URL helpers ---------- */
-function cleanURL(value){
- value=String(value||"").replace(/^\s+|\s+$/g,"");
- if(!value)return "";
-
- if(/^https?:\/\//i.test(value))return value;
-
- if(/^[a-z0-9-]+(\.[a-z0-9-]+)+([\/?#].*)?$/i.test(value))
- return "https://"+value;
-
+function cleanURL(v){
+ v=String(v||"").replace(/^\s+|\s+$/g,"");
+ if(!v)return "";
+ if(/^https?:\/\//i.test(v))return v;
+ if(/^[a-z0-9-]+(\.[a-z0-9-]+)+([\/?#].*)?$/i.test(v))return "https://"+v;
  return "";
 }
-
-/* Sites that refuse to load inside a frame */
-var BLOCKED=[
- "google.com","youtube.com","facebook.com","github.com",
- "bing.com","duckduckgo.com","twitter.com","x.com",
- "instagram.com","linkedin.com","reddit.com","amazon.com"
-];
-
-function hostOf(address){
- var m=address.match(/^https?:\/\/([^\/?#:]+)/i);
- return m?m[1].toLowerCase():"";
-}
-
-function isBlocked(address){
- if(setting("cb_proxy",""))return false;
- var h=hostOf(address);
+function hostOf(a){var m=a.match(/^https?:\/\/([^\/?#:]+)/i);return m?m[1].toLowerCase():""}
+function isBlocked(a){
+ if(getProxy())return false;
+ var h=hostOf(a);
  for(var i=0;i<BLOCKED.length;i++){
   var d=BLOCKED[i];
   if(h===d||h.slice(-(d.length+1))==="."+d)return true;
  }
  return false;
 }
-
-function proxied(address){
- var p=setting("cb_proxy","");
- return p?p+encodeURIComponent(address):address;
+function proxied(a){var p=getProxy();return p?p+encodeURIComponent(a):a}
+function safeURL(v){
+ return /^https?:\/\/[a-z0-9.-]+(?::[0-9]+)?(?:[/?#][^\s]*)?$/i.test(v)?v:"#";
+}
+function escapeHTML(v){
+ return String(v).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+ });
 }
 
-/* ---------- viewer state ---------- */
-var stack=[];
-var pos=-1;
-var current="";
+/* ---------- theme & incognito ---------- */
+function applyClasses(){
+ document.body.className=(setting("cb_theme","dark")==="light"?"light ":"")+(incog?"incog":"");
+ var m=document.querySelector('meta[name="theme-color"]');
+ if(m)m.content=incog?"#09090d":(setting("cb_theme","dark")==="light"?"#f2f5fc":"#0e1424");
+}
+function toggleTheme(){
+ put("cb_theme",setting("cb_theme","dark")==="light"?"dark":"light");
+ applyClasses();
+}
+function toggleIncog(){
+ incog=!incog;
+ applyClasses();
+ goHome();
+ el("results").innerHTML="";
+ el("url").value="";
+ msg(incog?"Incognito on: history is off.":"Incognito off. Session cleared.");
+}
 
-function el(id){return document.getElementById(id)}
+/* ---------- quick access ---------- */
+function getLinks(){
+ var l=data("cb_links");
+ return l.length?l:DEFAULT_LINKS.slice();
+}
+function hue(s){
+ var h=0;
+ for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%360;
+ return h;
+}
+function renderLinks(){
+ var g=el("grid"),l=getLinks();
+ g.innerHTML="";
+ g.className="grid"+(editing?" editing":"");
+ for(var i=0;i<l.length;i++)(function(i){
+  var a=document.createElement("a"),b=document.createElement("i");
+  a.className="tile";
+  a.href=safeURL(l[i].u);
+  b.textContent=(l[i].n||"?").charAt(0).toUpperCase();
+  b.style.background="hsl("+hue(l[i].n)+",62%,48%)";
+  a.appendChild(b);
+  a.appendChild(document.createTextNode(l[i].n));
+  a.onclick=function(){
+   if(editing)startEdit(i);else openSite(l[i].u);
+   return false;
+  };
+  g.appendChild(a);
+ })(i);
+ if(editing&&l.length<12){
+  var p=document.createElement("a"),pi=document.createElement("i");
+  p.className="tile add";p.href="#";
+  pi.textContent="+";
+  p.appendChild(pi);
+  p.appendChild(document.createTextNode("Add"));
+  p.onclick=function(){startEdit(-1);return false};
+  g.appendChild(p);
+ }
+ el("editBtn").textContent=editing?"✓ Done":"✎ Edit";
+}
+function toggleEdit(){
+ editing=!editing;
+ if(!editing)cancelForm();
+ renderLinks();
+}
+function startEdit(i){
+ var l=getLinks();
+ editIdx=i;
+ el("linkForm").style.display="block";
+ el("formTitle").textContent=i<0?"Add link":"Edit link";
+ el("ln").value=i<0?"":l[i].n;
+ el("lu").value=i<0?"":l[i].u;
+ el("delBtn").style.display=i<0?"none":"block";
+ el("ln").focus();
+}
+function cancelForm(){
+ editIdx=-1;
+ el("linkForm").style.display="none";
+}
+function saveLink(){
+ var n=el("ln").value.replace(/^\s+|\s+$/g,"");
+ var u=cleanURL(el("lu").value);
+ if(!n||!u){msg("Enter a name and a valid website address.");return}
+ var l=getLinks();
+ if(editIdx>=0)l[editIdx]={n:n,u:u};else l.push({n:n,u:u});
+ save("cb_links",l);
+ cancelForm();renderLinks();msg("Quick access saved.");
+}
+function deleteLink(){
+ var l=getLinks();
+ if(editIdx<0)return;
+ l.splice(editIdx,1);
+ save("cb_links",l.length?l:[]);
+ if(!l.length)put("cb_links","[]");
+ cancelForm();renderLinks();msg("Link removed.");
+}
+function resetLinks(){
+ try{localStorage.removeItem("cb_links")}catch(e){}
+ renderLinks();msg("Quick access reset.");
+}
 
-function openURL(address,push){
+/* ---------- viewer ---------- */
+function openURL(a,push){
  if(push!==false){
   stack=stack.slice(0,pos+1);
-  stack.push(address);
-  pos=stack.length-1;
-
-  var h=data("cb_history");
-  h.unshift({url:address,time:new Date().toLocaleString()});
-  save("cb_history",h.slice(0,30));
+  stack.push(a);pos=stack.length-1;
+  if(!incog){
+   var h=data("cb_history");
+   h.unshift({url:a,time:new Date().toLocaleString()});
+   save("cb_history",h.slice(0,30));
+  }
  }
-
- current=address;
+ current=a;
+ var tag=incog?"🕶 ":"";
  el("home").style.display="none";
  el("viewer").className="on";
- el("cur").textContent=address;
-
- if(isBlocked(address)){
+ if(isBlocked(a)){
   el("notice").className="on";
+  el("cur").textContent=tag+a;
   el("frame").src="about:blank";
  }else{
   el("notice").className="";
-  el("cur").textContent="Loading… "+address;
-  el("frame").onload=function(){
-   el("cur").textContent=current;
-  };
-  el("frame").src=proxied(address);
+  el("cur").textContent=tag+"Loading… "+a;
+  el("frame").onload=function(){el("cur").textContent=tag+current};
+  el("frame").src=proxied(a);
  }
 }
-
-function openSite(href){
- var address=cleanURL(href);
- if(!address)return false;
- openURL(address);
+function openSite(h){
+ var a=cleanURL(h);
+ if(!a)return false;
+ openURL(a);
  return false;
 }
-
 function navigate(){
- var value=el("url").value.replace(/^\s+|\s+$/g,"");
- if(!value)return;
-
- var address=cleanURL(value);
-
- if(!address){
-  var engine=setting("cb_engine","wiki");
-  var base="https://en.wikipedia.org/w/index.php?search=";
-
-  if(engine==="google")base="https://www.google.com/search?q=";
-  if(engine==="bing")base="https://www.bing.com/search?q=";
-  if(engine==="duck")base="https://duckduckgo.com/?q=";
-
-  address=base+encodeURIComponent(value);
+ var v=el("url").value.replace(/^\s+|\s+$/g,"");
+ if(!v)return;
+ var a=cleanURL(v);
+ if(!a){
+  var e=setting("cb_engine","wiki"),b="https://en.wikipedia.org/w/index.php?search=";
+  if(e==="google")b="https://www.google.com/search?q=";
+  if(e==="bing")b="https://www.bing.com/search?q=";
+  if(e==="duck")b="https://duckduckgo.com/?q=";
+  a=b+encodeURIComponent(v);
  }
-
- openURL(address);
+ openURL(a);
 }
-
-el("url").addEventListener(
- "keydown",function(e){
-  if(e.key==="Enter"||e.keyCode===13)navigate();
- }
-);
-
+el("url").addEventListener("keydown",function(e){
+ if(e.key==="Enter"||e.keyCode===13)navigate();
+});
 function goBack(){
- if(pos>0){
-  pos--;
-  openURL(stack[pos],false);
- }else{
-  goHome();
- }
+ if(pos>0){pos--;openURL(stack[pos],false)}else goHome();
 }
-
-function reloadPage(){
- if(current)openURL(current,false);
-}
-
+function reloadPage(){if(current)openURL(current,false)}
 function goHome(){
  el("frame").src="about:blank";
  el("viewer").className="";
@@ -390,7 +360,6 @@ function goHome(){
  el("home").style.display="block";
  stack=[];pos=-1;current="";
 }
-
 function openExternal(){
  if(!current)return;
  var w=null;
@@ -398,195 +367,98 @@ function openExternal(){
  if(!w)window.location.href=current;
 }
 
-/* ---------- bookmarks ---------- */
-function saveBookmark(address){
+/* ---------- bookmarks & history ---------- */
+function saveBookmark(a){
  var b=data("cb_bookmarks");
- for(var i=0;i<b.length;i++){
-  if(b[i]===address)return "Already bookmarked!";
- }
- b.unshift(address);
+ for(var i=0;i<b.length;i++)if(b[i]===a)return "Already bookmarked!";
+ b.unshift(a);
  save("cb_bookmarks",b.slice(0,30));
- return "Bookmark saved successfully!";
+ return "Bookmark saved!";
 }
-
 function addBookmark(){
- var address=cleanURL(el("url").value);
- if(!address){
-  message("Enter a valid website URL first.");
-  return;
- }
- message(saveBookmark(address));
+ var a=cleanURL(el("url").value);
+ if(!a){msg("Enter a valid website URL first.");return}
+ msg(saveBookmark(a));
 }
-
 function bookmarkCurrent(){
  if(!current)return;
  el("cur").textContent=saveBookmark(current);
- setTimeout(function(){el("cur").textContent=current},1500);
+ setTimeout(function(){el("cur").textContent=(incog?"🕶 ":"")+current},1500);
 }
-
 function showBookmarks(){
  var b=data("cb_bookmarks");
- var html='<div class="panel"><b>⭐ Bookmarks</b>';
-
- if(!b.length)html+='<p>No bookmarks yet.</p>';
-
+ var h='<div class="panel"><p><b>⭐ Bookmarks</b></p>';
+ if(!b.length)h+='<p>No bookmarks yet.</p>';
  for(var i=0;i<b.length;i++){
-  html+='<div class="item">'+
-   '<a href="'+safeURL(b[i])+'" onclick="return openSite(this.href)">'+
-   escapeHTML(b[i])+'</a>'+
-   '<br><button onclick="deleteBookmark('+i+')">Delete</button>'+
-   '</div>';
+  h+='<div class="item"><a href="'+safeURL(b[i])+'" onclick="return openSite(this.href)">'+escapeHTML(b[i])+'</a><br><button onclick="deleteBookmark('+i+')">Delete</button></div>';
  }
- html+='</div>';
- el("results").innerHTML=html;
+ el("results").innerHTML=h+'</div>';
 }
-
 function deleteBookmark(i){
  var b=data("cb_bookmarks");
- b.splice(i,1);
- save("cb_bookmarks",b);
- showBookmarks();
+ b.splice(i,1);save("cb_bookmarks",b);showBookmarks();
 }
-
-/* ---------- history ---------- */
 function showHistory(){
- var h=data("cb_history");
- var html='<div class="panel"><b>🕘 History</b>';
-
- if(!h.length)html+='<p>No history yet.</p>';
-
- for(var i=0;i<h.length;i++){
-  html+='<div class="item">'+
-   '<a href="'+safeURL(h[i].url)+'" onclick="return openSite(this.href)">'+
-   escapeHTML(h[i].url)+'</a>'+
-   '<br><span>'+escapeHTML(h[i].time)+'</span></div>';
+ if(incog){
+  el("results").innerHTML='<div class="panel"><p>Incognito is on. History is not saved.</p></div>';
+  return;
  }
-
- html+='<button onclick="clearHistory()">Clear History</button></div>';
- el("results").innerHTML=html;
+ var l=data("cb_history");
+ var h='<div class="panel"><p><b>🕘 History</b></p>';
+ if(!l.length)h+='<p>No history yet.</p>';
+ for(var i=0;i<l.length;i++){
+  h+='<div class="item"><a href="'+safeURL(l[i].url)+'" onclick="return openSite(this.href)">'+escapeHTML(l[i].url)+'</a><br><span>'+escapeHTML(l[i].time)+'</span></div>';
+ }
+ el("results").innerHTML=h+'<button onclick="clearHistory()">Clear history</button></div>';
 }
-
-function clearHistory(){
- save("cb_history",[]);
- showHistory();
-}
-
-function safeURL(value){
- if(/^https?:\/\/[a-z0-9.-]+(?::[0-9]+)?(?:[/?#][^\s]*)?$/i.test(value))
- return value;
- return "#";
-}
-
-function escapeHTML(value){
- return String(value).replace(/[&<>"']/g,function(c){
-  return {"&":"&amp;","<":"&lt;",">":"&gt;",
-  '"':"&quot;","'":"&#39;"}[c];
- });
-}
+function clearHistory(){save("cb_history",[]);showHistory()}
 
 /* ---------- settings ---------- */
-function setEngine(value){
- try{localStorage.setItem("cb_engine",value)}catch(e){}
- message("Search engine updated!");
-}
-
+function setEngine(v){put("cb_engine",v);msg("Search engine updated!")}
 function saveProxy(){
  var v=el("proxy").value.replace(/^\s+|\s+$/g,"");
  if(v&&!/^https:\/\/.+=$/i.test(v)){
-  message("Proxy must start with https:// and end with = (example: https://x.workers.dev/?url=)");
+  msg("Proxy must start with https:// and end with =");
   return;
  }
- try{localStorage.setItem("cb_proxy",v)}catch(e){}
- message(v?"Proxy saved!":"Proxy removed.");
+ put("cb_proxy",v||"off");
+ msg(v?"Proxy saved!":"Proxy turned off.");
 }
-
-function clearProxy(){
- el("proxy").value="";
+function clearProxy(){el("proxy").value="";put("cb_proxy","off");msg("Proxy turned off.")}
+function resetProxy(){
  try{localStorage.removeItem("cb_proxy")}catch(e){}
- message("Proxy removed.");
-}
-
-function setTheme(value){
- try{localStorage.setItem("cb_theme",value)}catch(e){}
- applyTheme();
-}
-
-function applyTheme(){
- var theme=setting("cb_theme","dark");
- document.body.className=theme==="light"?"light":"";
+ el("proxy").value=DEFAULT_PROXY;
+ msg("Default proxy restored.");
 }
 
 el("engine").value=setting("cb_engine","wiki");
-el("proxy").value=setting("cb_proxy","");
-applyTheme();
+el("proxy").value=getProxy();
+applyClasses();
+renderLinks();
 
-/* ---------- Feature phone keypad navigation ---------- */
+/* ---------- keypad navigation ---------- */
 document.addEventListener("keydown",function(e){
- var key=e.keyCode;
- var active=document.activeElement;
-
- /* Soft-left / Escape: back to home when viewing a page */
- if((e.key==="SoftLeft"||e.key==="Escape")&&el("viewer").className==="on"){
-  goHome();
-  return;
- }
-
- if(active && (
-  active.tagName==="INPUT" ||
-  active.tagName==="SELECT" ||
-  active.tagName==="TEXTAREA" ||
-  active.tagName==="IFRAME"
- ))return;
-
- if(key===13){
-  if(active && active.click)active.click();
-  return;
- }
-
- if(key!==37&&key!==38&&key!==39&&key!==40)return;
-
- var items=document.querySelectorAll(
-  'a[href],button,select,input'
- );
- var current=active;
- var rect=current.getBoundingClientRect();
- var best=null;
- var bestScore=Infinity;
-
+ var k=e.keyCode,ac=document.activeElement;
+ if((e.key==="SoftLeft"||e.key==="Escape")&&el("viewer").className==="on"){goHome();return}
+ if(ac&&(ac.tagName==="INPUT"||ac.tagName==="SELECT"||ac.tagName==="TEXTAREA"||ac.tagName==="IFRAME"))return;
+ if(k===13){if(ac&&ac.click)ac.click();return}
+ if(k<37||k>40)return;
+ var items=document.querySelectorAll("a[href],button,select,input");
+ var r0=ac.getBoundingClientRect(),best=null,bs=Infinity;
  for(var i=0;i<items.length;i++){
-  var item=items[i];
-  if(item===current)continue;
-  if(item.offsetParent===null)continue; /* skip hidden */
-
-  var r=item.getBoundingClientRect();
-  var dx=(r.left+r.width/2)-(rect.left+rect.width/2);
-  var dy=(r.top+r.height/2)-(rect.top+rect.height/2);
-
-  var valid=false;
-  var score;
-
-  if(key===37&&dx<0){
-   valid=true;score=Math.abs(dx)+Math.abs(dy)*2;
-  }
-  if(key===39&&dx>0){
-   valid=true;score=Math.abs(dx)+Math.abs(dy)*2;
-  }
-  if(key===38&&dy<0){
-   valid=true;score=Math.abs(dy)+Math.abs(dx)*2;
-  }
-  if(key===40&&dy>0){
-   valid=true;score=Math.abs(dy)+Math.abs(dx)*2;
-  }
-
-  if(valid&&score<bestScore){
-   best=item;bestScore=score;
-  }
+  var it=items[i];
+  if(it===ac||it.offsetParent===null)continue;
+  var r=it.getBoundingClientRect();
+  var dx=(r.left+r.width/2)-(r0.left+r0.width/2);
+  var dy=(r.top+r.height/2)-(r0.top+r0.height/2);
+  var s=-1;
+  if(k===37&&dx<0)s=Math.abs(dx)+Math.abs(dy)*2;
+  if(k===39&&dx>0)s=Math.abs(dx)+Math.abs(dy)*2;
+  if(k===38&&dy<0)s=Math.abs(dy)+Math.abs(dx)*2;
+  if(k===40&&dy>0)s=Math.abs(dy)+Math.abs(dx)*2;
+  if(s>=0&&s<bs){best=it;bs=s}
  }
-
- if(best){
-  e.preventDefault();
-  best.focus();
- }
+ if(best){e.preventDefault();best.focus()}
 });
 </script>
 </body>
