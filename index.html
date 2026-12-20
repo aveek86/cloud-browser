@@ -1,171 +1,95 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101827">
-<title>Cloud Browser</title>
+<title>Cloud Browser 2.0</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101827;color:#fff;
+ font-family:Arial,sans-serif;font-size:13px;
 }
-
-body {
-  margin: 0;
-  background: #101827;
-  color: white;
-  font-family: Arial, sans-serif;
-  font-size: 14px;
+body.light{background:#eef2f8;color:#172033}
+header{
+ background:linear-gradient(120deg,#155eef,#6938bd);
+ padding:12px;display:flex;align-items:center;gap:9px;
 }
-
-header {
-  padding: 15px 12px;
-  background: linear-gradient(120deg,#155eef,#5636b8);
-  display: flex;
-  align-items: center;
-  gap: 10px;
+.logo{font-size:27px}
+.brand{font-size:18px;font-weight:bold}
+.tag{font-size:10px;color:#dbeafe;margin-top:3px}
+main{max-width:480px;margin:auto;padding:10px}
+.search{
+ display:flex;background:#253449;
+ border:1px solid #40536c;border-radius:10px;
+ padding:4px;margin:10px 0;
 }
-
-.logo {
-  background: rgba(255,255,255,.2);
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 23px;
+.light .search{background:#fff;border-color:#b9c5d6}
+input,select{
+ background:transparent;color:inherit;
+ border:0;outline:none;min-width:0;
+ font-size:12px;
 }
-
-.brand {
-  font-size: 18px;
-  font-weight: bold;
+.search input{width:100%;padding:9px}
+button{
+ border:0;color:white;background:#33445d;
+ border-radius:7px;padding:9px 10px;
+ font-size:11px;cursor:pointer;
 }
-
-.tagline {
-  font-size: 10px;
-  color: #dbeafe;
-  margin-top: 3px;
+.go{background:#2563eb}
+.title{
+ color:#9fb0c8;font-size:11px;
+ font-weight:bold;margin:17px 0 9px;
 }
-
-main {
-  padding: 13px 11px;
-  max-width: 480px;
-  margin: auto;
+.light .title{color:#56657b}
+.grid{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:8px;
 }
-
-.search-box {
-  display: flex;
-  background: #253449;
-  border: 1px solid #40536c;
-  border-radius: 12px;
-  padding: 5px;
-  margin: 12px 0;
+.site{
+ display:block;text-align:center;
+ background:#202e41;color:white;
+ border:1px solid #34465d;
+ border-radius:10px;padding:11px 3px;
+ text-decoration:none;font-size:11px;
 }
-
-.search-box input {
-  width: 100%;
-  min-width: 0;
-  border: none;
-  outline: none;
-  color: white;
-  background: transparent;
-  padding: 9px 6px;
-  font-size: 13px;
+.light .site,.light .panel{
+ background:#fff;color:#172033;border-color:#d4dce8;
 }
-
-button {
-  border: none;
-  cursor: pointer;
-  color: white;
+.emoji{font-size:22px;margin-bottom:6px}
+.panel{
+ background:#202e41;border:1px solid #34465d;
+ padding:10px;border-radius:10px;margin-top:9px;
 }
-
-.go {
-  background: #2563eb;
-  border-radius: 9px;
-  padding: 0 13px;
-  font-weight: bold;
+.actions{display:flex;flex-wrap:wrap;gap:6px}
+.actions button{flex:1}
+.item{
+ padding:9px 2px;border-bottom:1px solid #40536c;
+ overflow-wrap:anywhere;font-size:11px;
 }
-
-.section-title {
-  color: #a8b8cf;
-  font-size: 12px;
-  font-weight: bold;
-  margin: 20px 0 10px;
+.item a{color:#70aaff;text-decoration:none}
+.light .item a{color:#155eef}
+.item button{margin:3px}
+footer{
+ text-align:center;color:#7e91aa;
+ font-size:10px;padding:20px 5px;
 }
-
-.sites {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 9px;
+*:focus{
+ outline:2px solid #60a5fa!important;
+ outline-offset:2px;
 }
-
-.site {
-  background: #202e41;
-  border: 1px solid #304157;
-  border-radius: 12px;
-  padding: 12px 3px;
-  text-align: center;
-  color: white;
-  text-decoration: none;
-  font-size: 11px;
-}
-
-.site .emoji {
-  font-size: 23px;
-  margin-bottom: 7px;
-}
-
-.site:focus, button:focus, input:focus {
-  outline: 2px solid #60a5fa;
-  outline-offset: 2px;
-}
-
-.panel {
-  background: #202e41;
-  border: 1px solid #304157;
-  padding: 12px;
-  border-radius: 12px;
-  margin-top: 12px;
-}
-
-.panel button {
-  background: #33445d;
-  padding: 8px;
-  border-radius: 7px;
-  margin: 3px 2px;
-  font-size: 11px;
-}
-
-.item {
-  padding: 9px 2px;
-  border-bottom: 1px solid #344357;
-  font-size: 12px;
-  overflow-wrap: anywhere;
-}
-
-.item a {
-  color: #93c5fd;
-  text-decoration: none;
-}
-
-footer {
-  text-align: center;
-  padding: 20px 5px;
-  color: #718096;
-  font-size: 10px;
-}
-
-button:active, .site:active {
-  opacity: .7;
-}
-
-@media(max-width:260px) {
-  header { padding: 10px 7px; }
-  main { padding: 8px 6px; }
-  .site { padding: 9px 1px; }
-  .brand { font-size: 16px; }
+button:active,.site:active{opacity:.65}
+select{background:#33445d;padding:7px;border-radius:6px}
+.light select{background:#e1e9f5;color:#172033}
+#message{font-size:11px;color:#60a5fa;margin-top:8px}
+@media(max-width:260px){
+ main{padding:7px}
+ header{padding:9px}
+ .brand{font-size:16px}
+ .site{padding:8px 2px}
 }
 </style>
 </head>
@@ -173,190 +97,325 @@ button:active, .site:active {
 <body>
 
 <header>
-  <div class="logo">☁️</div>
-  <div>
-    <div class="brand">Cloud Browser</div>
-    <div class="tagline">Your web, your way.</div>
-  </div>
+ <div class="logo">☁️</div>
+ <div>
+  <div class="brand">Cloud Browser</div>
+  <div class="tag">Version 2.0 | Your web, your way.</div>
+ </div>
 </header>
 
 <main>
 
-  <div class="search-box">
-    <input id="url" type="text"
-      placeholder="Search or enter URL..."
-      autocomplete="off">
-    <button class="go" onclick="navigate()">GO</button>
-  </div>
+<div class="search">
+ <input id="url" placeholder="Search or enter URL..."
+ autocomplete="off">
+ <button class="go" onclick="navigate()">GO</button>
+</div>
 
-  <div class="section-title">QUICK ACCESS</div>
+<div class="actions">
+ <button onclick="goBack()">◀ Back</button>
+ <button onclick="reloadPage()">↻ Reload</button>
+ <button onclick="goHome()">⌂ Home</button>
+</div>
 
-  <div class="sites">
-    <a class="site" href="https://www.google.com/">
-      <div class="emoji">🔍</div>Google
-    </a>
+<div class="title">QUICK ACCESS</div>
 
-    <a class="site" href="https://m.youtube.com/">
-      <div class="emoji">▶️</div>YouTube
-    </a>
+<div class="grid">
+ <a class="site" href="https://www.google.com/">
+ <div class="emoji">🔍</div>Google</a>
 
-    <a class="site" href="https://m.facebook.com/">
-      <div class="emoji">📘</div>Facebook
-    </a>
+ <a class="site" href="https://m.youtube.com/">
+ <div class="emoji">▶️</div>YouTube</a>
 
-    <a class="site" href="https://www.wikipedia.org/">
-      <div class="emoji">📚</div>Wikipedia
-    </a>
+ <a class="site" href="https://m.facebook.com/">
+ <div class="emoji">📘</div>Facebook</a>
 
-    <a class="site" href="https://github.com/">
-      <div class="emoji">💻</div>GitHub
-    </a>
+ <a class="site" href="https://www.wikipedia.org/">
+ <div class="emoji">📚</div>Wikipedia</a>
 
-    <a class="site" href="https://www.bing.com/">
-      <div class="emoji">🌐</div>Bing
-    </a>
-  </div>
+ <a class="site" href="https://github.com/">
+ <div class="emoji">💻</div>GitHub</a>
 
-  <div class="section-title">MY BROWSER</div>
+ <a class="site" href="https://www.bing.com/">
+ <div class="emoji">🌐</div>Bing</a>
+</div>
 
-  <div class="panel">
-    <button onclick="showBookmarks()">⭐ Bookmarks</button>
-    <button onclick="showHistory()">🕘 History</button>
-    <button onclick="addBookmark()">＋ Add Bookmark</button>
-    <button onclick="clearHistory()">Clear History</button>
-  </div>
+<div class="title">MY BROWSER</div>
 
-  <div id="results"></div>
+<div class="panel">
+ <div class="actions">
+  <button onclick="addBookmark()">⭐ Save Bookmark</button>
+  <button onclick="showBookmarks()">📑 Bookmarks</button>
+  <button onclick="showHistory()">🕘 History</button>
+ </div>
+ <div id="message"></div>
+</div>
 
-  <div class="section-title">ABOUT</div>
-  <div class="panel">
-    <div style="font-weight:bold">☁️ Cloud Browser 1.0</div>
-    <p style="color:#a8b8cf;font-size:11px">
-      A lightweight web launcher for feature phones.
-    </p>
-  </div>
+<div id="results"></div>
+
+<div class="title">SETTINGS</div>
+
+<div class="panel">
+ <p>Search Engine</p>
+ <select id="engine" onchange="setEngine(this.value)">
+  <option value="google">Google</option>
+  <option value="bing">Bing</option>
+  <option value="duck">DuckDuckGo</option>
+ </select>
+
+ <p>Appearance</p>
+ <div class="actions">
+  <button onclick="setTheme('dark')">🌙 Dark</button>
+  <button onclick="setTheme('light')">☀️ Light</button>
+ </div>
+ <p style="font-size:10px;color:#9fb0c8">
+  Cloud Browser 2.0
+ </p>
+</div>
 
 </main>
 
 <footer>
-  Made with ♥ | Cloud Browser
+☁️ Cloud Browser 2.0<br>
+Made for Feature Phones
 </footer>
 
 <script>
-function getData(key) {
-  try {
-    return JSON.parse(localStorage.getItem(key) || "[]");
-  } catch(e) {
-    return [];
-  }
+function data(key){
+ try{
+  return JSON.parse(localStorage.getItem(key)||"[]");
+ }catch(e){return []}
 }
 
-function saveData(key, data) {
-  try {
-    localStorage.setItem(key, JSON.stringify(data));
-  } catch(e) {}
+function save(key,value){
+ try{
+  localStorage.setItem(key,JSON.stringify(value));
+ }catch(e){}
 }
 
-function navigate() {
-  var input = document.getElementById("url");
-  var value = input.value.replace(/^\s+|\s+$/g,"");
+function setting(key,def){
+ try{return localStorage.getItem(key)||def}
+ catch(e){return def}
+}
 
-  if (!value) return;
+function message(txt){
+ document.getElementById("message").textContent=txt;
+}
 
-  var address;
+function cleanURL(value){
+ value=value.replace(/^\s+|\s+$/g,"");
+ if(!value)return "";
 
-  if (/^https?:\/\//i.test(value)) {
-    address = value;
-  } else if (/^[a-z0-9-]+(\.[a-z0-9-]+)+([\/?#].*)?$/i.test(value)) {
-    address = "https://" + value;
-  } else {
-    address = "https://www.google.com/search?q=" +
-              encodeURIComponent(value);
-  }
+ if(/^https?:\/\//i.test(value))return value;
 
-  if (!/^https?:\/\//i.test(address)) return;
+ if(/^[a-z0-9-]+(\.[a-z0-9-]+)+([\/?#].*)?$/i.test(value))
+ return "https://"+value;
 
-  var history = getData("cb_history");
+ return "";
+}
 
-  history.unshift({
-    url: address,
-    time: new Date().toLocaleString()
-  });
+function navigate(){
+ var input=document.getElementById("url");
+ var value=input.value.replace(/^\s+|\s+$/g,"");
+ if(!value)return;
 
-  saveData("cb_history", history.slice(0,30));
+ var address=cleanURL(value);
 
-  window.location.href = address;
+ if(!address){
+  var engine=setting("cb_engine","google");
+  var base="https://www.google.com/search?q=";
+
+  if(engine==="bing")base="https://www.bing.com/search?q=";
+  if(engine==="duck")base="https://duckduckgo.com/?q=";
+
+  address=base+encodeURIComponent(value);
+ }
+
+ var h=data("cb_history");
+ h.unshift({url:address,time:new Date().toLocaleString()});
+ save("cb_history",h.slice(0,30));
+
+ window.location.href=address;
 }
 
 document.getElementById("url").addEventListener(
-  "keydown", function(e) {
-    if (e.key === "Enter" || e.keyCode === 13) {
-      navigate();
-    }
-  }
+ "keydown",function(e){
+  if(e.key==="Enter"||e.keyCode===13)navigate();
+ }
 );
 
-function addBookmark() {
-  var value = document.getElementById("url").value;
-  value = value.replace(/^\s+|\s+$/g,"");
+function addBookmark(){
+ var value=document.getElementById("url").value;
+ var address=cleanURL(value);
 
-  if (!value) {
-    alert("Enter a website URL first!");
-    return;
+ if(!address){
+  message("Enter a valid website URL first.");
+  return;
+ }
+
+ var b=data("cb_bookmarks");
+ for(var i=0;i<b.length;i++){
+  if(b[i]===address){
+   message("Already bookmarked!");
+   return;
   }
-
-  if (!/^https?:\/\//i.test(value)) {
-    value = "https://" + value;
-  }
-
-  var bookmarks = getData("cb_bookmarks");
-
-  bookmarks.unshift(value);
-  saveData("cb_bookmarks", bookmarks.slice(0,30));
-
-  alert("Bookmark saved!");
+ }
+ b.unshift(address);
+ save("cb_bookmarks",b.slice(0,30));
+ message("Bookmark saved successfully!");
 }
 
-function showBookmarks() {
-  var data = getData("cb_bookmarks");
-  var html = '<div class="panel"><b>⭐ Bookmarks</b>';
+function showBookmarks(){
+ var b=data("cb_bookmarks");
+ var html='<div class="panel"><b>⭐ Bookmarks</b>';
 
-  if (!data.length) html += '<p>No bookmarks yet.</p>';
+ if(!b.length)html+='<p>No bookmarks yet.</p>';
 
-  for (var i=0; i<data.length; i++) {
-    html += '<div class="item"><a href="' +
-      data[i] + '">' + data[i] + '</a></div>';
-  }
-
-  html += '</div>';
-  document.getElementById("results").innerHTML = html;
+ for(var i=0;i<b.length;i++){
+  html+='<div class="item">'+
+   '<a href="'+safeURL(b[i])+'">'+escapeHTML(b[i])+'</a>'+
+   '<br><button onclick="deleteBookmark('+i+')">Delete</button>'+
+   '</div>';
+ }
+ html+='</div>';
+ document.getElementById("results").innerHTML=html;
 }
 
-function showHistory() {
-  var data = getData("cb_history");
-  var html = '<div class="panel"><b>🕘 Recent History</b>';
-
-  if (!data.length) html += '<p>No history yet.</p>';
-
-  for (var i=0; i<data.length; i++) {
-    html += '<div class="item">' +
-      '<a href="' + data[i].url + '">' +
-      data[i].url + '</a><br>' +
-      '<span style="color:#8292a8">' +
-      data[i].time + '</span></div>';
-  }
-
-  html += '</div>';
-  document.getElementById("results").innerHTML = html;
+function deleteBookmark(i){
+ var b=data("cb_bookmarks");
+ b.splice(i,1);
+ save("cb_bookmarks",b);
+ showBookmarks();
 }
 
-function clearHistory() {
-  if (confirm("Clear all browsing history?")) {
-    saveData("cb_history", []);
-    document.getElementById("results").innerHTML = "";
-  }
+function showHistory(){
+ var h=data("cb_history");
+ var html='<div class="panel"><b>🕘 History</b>';
+
+ if(!h.length)html+='<p>No history yet.</p>';
+
+ for(var i=0;i<h.length;i++){
+  html+='<div class="item">'+
+   '<a href="'+safeURL(h[i].url)+'">'+escapeHTML(h[i].url)+'</a>'+
+   '<br><span>'+escapeHTML(h[i].time)+'</span></div>';
+ }
+
+ html+='<button onclick="clearHistory()">Clear History</button></div>';
+ document.getElementById("results").innerHTML=html;
 }
+
+function clearHistory(){
+ save("cb_history",[]);
+ showHistory();
+}
+
+function safeURL(value){
+ if(/^https?:\/\/[a-z0-9.-]+(?::[0-9]+)?(?:[/?#][^\s]*)?$/i.test(value))
+ return value;
+ return "#";
+}
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",
+  '"':"&quot;","'":"&#39;"}[c];
+ });
+}
+
+function setEngine(value){
+ try{localStorage.setItem("cb_engine",value)}catch(e){}
+ message("Search engine updated!");
+}
+
+function setTheme(value){
+ try{localStorage.setItem("cb_theme",value)}catch(e){}
+ applyTheme();
+}
+
+function applyTheme(){
+ var theme=setting("cb_theme","dark");
+ document.body.className=theme==="light"?"light":"";
+}
+
+function goBack(){
+ if(history.length>1)history.back();
+ else goHome();
+}
+
+function reloadPage(){
+ location.reload();
+}
+
+function goHome(){
+ location.href=location.pathname;
+}
+
+document.getElementById("engine").value=
+ setting("cb_engine","google");
+
+applyTheme();
+
+/* Feature phone keypad navigation */
+document.addEventListener("keydown",function(e){
+ var key=e.keyCode;
+ var active=document.activeElement;
+
+ if(active && (
+  active.tagName==="INPUT" ||
+  active.tagName==="SELECT" ||
+  active.tagName==="TEXTAREA"
+ ))return;
+
+ if(key===13){
+  if(active && active.click)active.click();
+  return;
+ }
+
+ if(key!==37&&key!==38&&key!==39&&key!==40)return;
+
+ var items=document.querySelectorAll(
+  'a[href],button,select,input'
+ );
+ var current=active;
+ var rect=current.getBoundingClientRect();
+ var best=null;
+ var bestScore=Infinity;
+
+ for(var i=0;i<items.length;i++){
+  var el=items[i];
+  if(el===current)continue;
+
+  var r=el.getBoundingClientRect();
+  var dx=(r.left+r.width/2)-(rect.left+rect.width/2);
+  var dy=(r.top+r.height/2)-(rect.top+rect.height/2);
+
+  var valid=false;
+  var score;
+
+  if(key===37&&dx<0){
+   valid=true;score=Math.abs(dx)+Math.abs(dy)*2;
+  }
+  if(key===39&&dx>0){
+   valid=true;score=Math.abs(dx)+Math.abs(dy)*2;
+  }
+  if(key===38&&dy<0){
+   valid=true;score=Math.abs(dy)+Math.abs(dx)*2;
+  }
+  if(key===40&&dy>0){
+   valid=true;score=Math.abs(dy)+Math.abs(dx)*2;
+  }
+
+  if(valid&&score<bestScore){
+   best=el;bestScore=score;
+  }
+ }
+
+ if(best){
+  e.preventDefault();
+  best.focus();
+ }
+});
+
 </script>
-
 </body>
 </html>
