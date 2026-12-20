@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>Cloud Browser</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #101827;
+  color: white;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+}
+
+header {
+  padding: 15px 12px;
+  background: linear-gradient(120deg,#155eef,#5636b8);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo {
+  background: rgba(255,255,255,.2);
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 23px;
+}
+
+.brand {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.tagline {
+  font-size: 10px;
+  color: #dbeafe;
+  margin-top: 3px;
+}
+
+main {
+  padding: 13px 11px;
+  max-width: 480px;
+  margin: auto;
+}
+
+.search-box {
+  display: flex;
+  background: #253449;
+  border: 1px solid #40536c;
+  border-radius: 12px;
+  padding: 5px;
+  margin: 12px 0;
+}
+
+.search-box input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  color: white;
+  background: transparent;
+  padding: 9px 6px;
+  font-size: 13px;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+  color: white;
+}
+
+.go {
+  background: #2563eb;
+  border-radius: 9px;
+  padding: 0 13px;
+  font-weight: bold;
+}
+
+.section-title {
+  color: #a8b8cf;
+  font-size: 12px;
+  font-weight: bold;
+  margin: 20px 0 10px;
+}
+
+.sites {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 9px;
+}
+
+.site {
+  background: #202e41;
+  border: 1px solid #304157;
+  border-radius: 12px;
+  padding: 12px 3px;
+  text-align: center;
+  color: white;
+  text-decoration: none;
+  font-size: 11px;
+}
+
+.site .emoji {
+  font-size: 23px;
+  margin-bottom: 7px;
+}
+
+.site:focus, button:focus, input:focus {
+  outline: 2px solid #60a5fa;
+  outline-offset: 2px;
+}
+
+.panel {
+  background: #202e41;
+  border: 1px solid #304157;
+  padding: 12px;
+  border-radius: 12px;
+  margin-top: 12px;
+}
+
+.panel button {
+  background: #33445d;
+  padding: 8px;
+  border-radius: 7px;
+  margin: 3px 2px;
+  font-size: 11px;
+}
+
+.item {
+  padding: 9px 2px;
+  border-bottom: 1px solid #344357;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.item a {
+  color: #93c5fd;
+  text-decoration: none;
+}
+
+footer {
+  text-align: center;
+  padding: 20px 5px;
+  color: #718096;
+  font-size: 10px;
+}
+
+button:active, .site:active {
+  opacity: .7;
+}
+
+@media(max-width:260px) {
+  header { padding: 10px 7px; }
+  main { padding: 8px 6px; }
+  .site { padding: 9px 1px; }
+  .brand { font-size: 16px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">☁️</div>
+  <div>
+    <div class="brand">Cloud Browser</div>
+    <div class="tagline">Your web, your way.</div>
+  </div>
+</header>
+
+<main>
+
+  <div class="search-box">
+    <input id="url" type="text"
+      placeholder="Search or enter URL..."
+      autocomplete="off">
+    <button class="go" onclick="navigate()">GO</button>
+  </div>
+
+  <div class="section-title">QUICK ACCESS</div>
+
+  <div class="sites">
+    <a class="site" href="https://www.google.com/">
+      <div class="emoji">🔍</div>Google
+    </a>
+
+    <a class="site" href="https://m.youtube.com/">
+      <div class="emoji">▶️</div>YouTube
+    </a>
+
+    <a class="site" href="https://m.facebook.com/">
+      <div class="emoji">📘</div>Facebook
+    </a>
+
+    <a class="site" href="https://www.wikipedia.org/">
+      <div class="emoji">📚</div>Wikipedia
+    </a>
+
+    <a class="site" href="https://github.com/">
+      <div class="emoji">💻</div>GitHub
+    </a>
+
+    <a class="site" href="https://www.bing.com/">
+      <div class="emoji">🌐</div>Bing
+    </a>
+  </div>
+
+  <div class="section-title">MY BROWSER</div>
+
+  <div class="panel">
+    <button onclick="showBookmarks()">⭐ Bookmarks</button>
+    <button onclick="showHistory()">🕘 History</button>
+    <button onclick="addBookmark()">＋ Add Bookmark</button>
+    <button onclick="clearHistory()">Clear History</button>
+  </div>
+
+  <div id="results"></div>
+
+  <div class="section-title">ABOUT</div>
+  <div class="panel">
+    <div style="font-weight:bold">☁️ Cloud Browser 1.0</div>
+    <p style="color:#a8b8cf;font-size:11px">
+      A lightweight web launcher for feature phones.
+    </p>
+  </div>
+
+</main>
+
+<footer>
+  Made with ♥ | Cloud Browser
+</footer>
+
+<script>
+function getData(key) {
+  try {
+    return JSON.parse(localStorage.getItem(key) || "[]");
+  } catch(e) {
+    return [];
+  }
+}
+
+function saveData(key, data) {
+  try {
+    localStorage.setItem(key, JSON.stringify(data));
+  } catch(e) {}
+}
+
+function navigate() {
+  var input = document.getElementById("url");
+  var value = input.value.replace(/^\s+|\s+$/g,"");
+
+  if (!value) return;
+
+  var address;
+
+  if (/^https?:\/\//i.test(value)) {
+    address = value;
+  } else if (/^[a-z0-9-]+(\.[a-z0-9-]+)+([\/?#].*)?$/i.test(value)) {
+    address = "https://" + value;
+  } else {
+    address = "https://www.google.com/search?q=" +
+              encodeURIComponent(value);
+  }
+
+  if (!/^https?:\/\//i.test(address)) return;
+
+  var history = getData("cb_history");
+
+  history.unshift({
+    url: address,
+    time: new Date().toLocaleString()
+  });
+
+  saveData("cb_history", history.slice(0,30));
+
+  window.location.href = address;
+}
+
+document.getElementById("url").addEventListener(
+  "keydown", function(e) {
+    if (e.key === "Enter" || e.keyCode === 13) {
+      navigate();
+    }
+  }
+);
+
+function addBookmark() {
+  var value = document.getElementById("url").value;
+  value = value.replace(/^\s+|\s+$/g,"");
+
+  if (!value) {
+    alert("Enter a website URL first!");
+    return;
+  }
+
+  if (!/^https?:\/\//i.test(value)) {
+    value = "https://" + value;
+  }
+
+  var bookmarks = getData("cb_bookmarks");
+
+  bookmarks.unshift(value);
+  saveData("cb_bookmarks", bookmarks.slice(0,30));
+
+  alert("Bookmark saved!");
+}
+
+function showBookmarks() {
+  var data = getData("cb_bookmarks");
+  var html = '<div class="panel"><b>⭐ Bookmarks</b>';
+
+  if (!data.length) html += '<p>No bookmarks yet.</p>';
+
+  for (var i=0; i<data.length; i++) {
+    html += '<div class="item"><a href="' +
+      data[i] + '">' + data[i] + '</a></div>';
+  }
+
+  html += '</div>';
+  document.getElementById("results").innerHTML = html;
+}
+
+function showHistory() {
+  var data = getData("cb_history");
+  var html = '<div class="panel"><b>🕘 Recent History</b>';
+
+  if (!data.length) html += '<p>No history yet.</p>';
+
+  for (var i=0; i<data.length; i++) {
+    html += '<div class="item">' +
+      '<a href="' + data[i].url + '">' +
+      data[i].url + '</a><br>' +
+      '<span style="color:#8292a8">' +
+      data[i].time + '</span></div>';
+  }
+
+  html += '</div>';
+  document.getElementById("results").innerHTML = html;
+}
+
+function clearHistory() {
+  if (confirm("Clear all browsing history?")) {
+    saveData("cb_history", []);
+    document.getElementById("results").innerHTML = "";
+  }
+}
+</script>
+
+</body>
+</html>
